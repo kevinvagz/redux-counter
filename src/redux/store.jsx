@@ -1,12 +1,14 @@
 //  Create a Redux Store
 
 import { configureStore } from "@reduxjs/toolkit";
-import { counterSlice } from "./counterSlice";
+import slice from "./counterSlice";     
 
 
 export const store = configureStore({
     reducer: {
-      counter:  counterSlice
+      counter:  slice,
 
     }
 })
+
+export default store

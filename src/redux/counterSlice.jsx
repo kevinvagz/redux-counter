@@ -1,20 +1,21 @@
 
 import { createSlice } from "@reduxjs/toolkit";
 
-export const counterSlice = createSlice({
+const counterSlice = createSlice({
   name:'counterApp',
   initialState:{
     value:0
   },
-  reducers:{
-    // actions are defined inside this reducers
+          
+  reducers:{     // ACTIONS :  are defined inside this reducers
+    
     // function to increment value
-    increment:(state)=>{
-      state.value = state.value+1
+    increment:(state,action )=>{
+      state.value = state.value+action.payload
     },
     // function to decrement value
-    decrement:(state)=>{
-      state.value= state.value-1
+    decrement:(state, action)=>{
+      state.value= state.value-action.payload
     },
     // function to reset value
     reset:(state)=>{
@@ -22,6 +23,7 @@ export const counterSlice = createSlice({
     }
   }
 })
+
 // action is required by the component to perform increment, decrement and reset
 export const {increment, decrement, reset}= counterSlice.actions;
 
